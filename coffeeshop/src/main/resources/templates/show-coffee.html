@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Coffee List</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+
+<body>
+    <div class="container mt-5">
+        <h2 class="mb-4">coffee List</h2>
+        <a href="/add-coffee" class="btn btn-success mb-3">Add New Drink</a>
+        <table class="table table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="a : ${coffee}">
+                    <td th:text="${a.code}">ID</td>
+                    <td th:text="${a.merk}">Drink Name</td>
+                    <td th:text="${a.type}">Price</td>
+                    <td th:text="${a.price}">Price</td>
+
+                </tr>
+            </tbody>
+        </table>
+        <div class="search">
+            <form action="#" th:action="@{/search}" method="get">
+                <input type="text" placeholder="Cari Berdasarkan Nama Merk...." name="search" />
+                <input type="submit" value="Cari" />
+            </form>
+        </div>
+        <br>
+        <a th:href="@{/sort-by-merk-asc}">
+            <button>Sort By Merk Asc</button>
+        </a>
+        <br>
+        <a th:href="@{/sort-by-type-desc}">
+            <button>Sort By Type desc</button>
+        </a>
+    </div>
+
+
+
+
+</body>
+
+</html>

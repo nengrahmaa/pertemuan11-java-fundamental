@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Drink</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="mb-4">Add coffee</h2>
+        <form th:action="@{/add-coffee}" th:object="${coffee}" method="post">
+            <div class="form-group">
+                <label for="name">Coffee Name:</label>
+                <input type="text" id="name" th:field="*{merk}" class="form-control" required/>
+            </div>
+            <div class="form-group">
+                <label for="price">Price:</label>
+                <input type="number" id="price" th:field="*{price}" class="form-control" required/>
+            </div>
+            <div class="form-group">
+                <label for="type">Type:</label>
+                <input type="text" id="price" th:field="*{type}" class="form-control" required/>
+            </div>
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="/show-coffee" class="btn btn-secondary ml-2">Back to Drink List</a>
+        </form>
+    </div>
+</body>
+</html>
